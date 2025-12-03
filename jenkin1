@@ -1,0 +1,16 @@
+pipeline {
+    agent any
+
+    triggers {
+        cron('0 2 * * *')     // Nightly 2 AM
+        githubPush()          // On every Git push
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                sh 'mvn clean install'
+            }
+        }
+    }
+}
